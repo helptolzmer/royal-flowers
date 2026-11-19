@@ -1,9 +1,10 @@
 // Shared business data for SEO (metadata, sitemap, structured data).
-// The public address lives in one place: set NEXT_PUBLIC_SITE_URL (or SITE_URL) to the real domain.
+// The public address lives in one place (override with NEXT_PUBLIC_SITE_URL). Not SITE_URL: that one
+// is the payment return URL and may point at a preview deployment.
 export const site = {
   name: "Royal Flowers",
   legalName: "Kwiaciarnia Royal Flowers",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || process.env.SITE_URL || "https://royalflowers.pl").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://www.kwiaciarnia-royalflowers.pl").replace(/\/$/, ""),
   phone: "+48 694 285 505",
   email: "kwiaciarniaroyalflowers@gmail.com",
   address: {
