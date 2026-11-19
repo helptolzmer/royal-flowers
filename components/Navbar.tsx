@@ -55,7 +55,7 @@ function isActive(link: NavLink, pathname: string): boolean {
 // opóźnieniem, żeby menu nie znikało przy przypadkowym zjechaniu kursorem.
 function NavDropdown({ link, pathname }: { link: NavLink; pathname: string }) {
   const [open, setOpen] = useState(false);
-  const closeTimer = useRef<ReturnType<typeof setTimeout>>();
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   function show() {
     clearTimeout(closeTimer.current);

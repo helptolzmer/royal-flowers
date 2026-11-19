@@ -14,10 +14,8 @@ function write(data: unknown) {
   fs.writeFileSync(DATA_PATH, JSON.stringify(data, null, 2), "utf-8");
 }
 
-export async function PUT(
-  req: Request,
-  { params }: { params: { id: string } }
-) {
+export async function PUT(req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const body = await req.json();
   const data = read();
   const idx = data.findIndex((item) => item.id === params.id);
@@ -27,10 +25,8 @@ export async function PUT(
   return NextResponse.json(data[idx]);
 }
 
-export async function DELETE(
-  _req: Request,
-  { params }: { params: { id: string } }
-) {
+export async function DELETE(_req: Request, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const data = read();
   write(data.filter((item) => item.id !== params.id));
   return NextResponse.json({ ok: true });

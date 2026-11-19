@@ -148,7 +148,7 @@ function KartaKompozycji({
   // Zdjęcie: najpierw wygasa (0.2s), potem podmiana i pojawienie się (0.3s)
   const [pokazany, setPokazany] = useState<ProductVariant>(product.variants[0]);
   const [wygaszanie, setWygaszanie] = useState(false);
-  const timer = useRef<number>();
+  const timer = useRef<number | undefined>(undefined);
 
   useEffect(() => () => window.clearTimeout(timer.current), []);
 
@@ -991,12 +991,12 @@ export default function ZamowPage() {
               >
                 <Flower2 size={14} /> Nowe zamówienie
               </button>
-              <a
+              <Link
                 href="/"
                 className="inline-flex items-center justify-center gap-2 font-jost text-xs tracking-widest uppercase bg-gold text-dark px-8 py-3 hover:bg-gold-light transition-colors duration-300"
               >
                 Strona główna
-              </a>
+              </Link>
             </div>
           </div>
         </section>

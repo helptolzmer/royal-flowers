@@ -160,7 +160,7 @@ export default function RealizacjePage() {
   const [pulse, setPulse] = useState(0); // zmiana klucza restartuje animację pulsu
   const [limit, setLimit] = useState(PAGE_SIZE);
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
-  const leaveTimer = useRef<number>();
+  const leaveTimer = useRef<number | undefined>(undefined);
   const [ctaRef, ctaVisible] = useReveal<HTMLDivElement>(0.3);
   const [ctaTyped, setCtaTyped] = useState(false);
   const [ctaButton, setCtaButton] = useState(false);

@@ -11,11 +11,12 @@ export function generateStaticParams() {
   );
 }
 
-export function generateMetadata({
-  params,
-}: {
-  params: { kategoria: string; produkt: string };
-}) {
+export async function generateMetadata(
+  props: {
+    params: Promise<{ kategoria: string; produkt: string }>;
+  }
+) {
+  const params = await props.params;
   const found = findProduct(params.kategoria, params.produkt);
   if (!found) return { title: "Sklep" };
   const { category, product } = found;
@@ -29,11 +30,12 @@ export function generateMetadata({
   };
 }
 
-export default function ProduktPage({
-  params,
-}: {
-  params: { kategoria: string; produkt: string };
-}) {
+export default async function ProduktPage(
+  props: {
+    params: Promise<{ kategoria: string; produkt: string }>;
+  }
+) {
+  const params = await props.params;
   const found = findProduct(params.kategoria, params.produkt);
   if (!found) notFound();
 

@@ -38,7 +38,8 @@ export function generateStaticParams() {
   return CATEGORIES.map((c) => ({ kategoria: c.slug }));
 }
 
-export function generateMetadata({ params }: { params: { kategoria: string } }) {
+export async function generateMetadata(props: { params: Promise<{ kategoria: string }> }) {
+  const params = await props.params;
   const category = CATEGORIES.find((c) => c.slug === params.kategoria);
   if (!category) return { title: "Sklep" };
   return {
@@ -49,11 +50,12 @@ export function generateMetadata({ params }: { params: { kategoria: string } }) 
   };
 }
 
-export default function KategoriaPage({
-  params,
-}: {
-  params: { kategoria: string };
-}) {
+export default async function KategoriaPage(
+  props: {
+    params: Promise<{ kategoria: string }>;
+  }
+) {
+  const params = await props.params;
   const category = CATEGORIES.find((c) => c.slug === params.kategoria);
   if (!category) notFound();
 
