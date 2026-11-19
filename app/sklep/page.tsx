@@ -20,8 +20,10 @@ const FEATURED_CATEGORIES = FEATURED_CATEGORY_SLUGS.map((slug) =>
 ).filter((c): c is (typeof CATEGORIES)[number] => c !== undefined);
 
 export const metadata = {
-  title: "Sklep – Royal Flowers",
-  description: "Przeglądaj naszą ofertę bukietów, flowerboxów i kompozycji kwiatowych.",
+  title: "Sklep internetowy z kwiatami — bukiety i flowerboxy Nowy Sącz",
+  description:
+    "Zamów online bukiety, flowerboxy i kompozycje kwiatowe z kwiaciarni Royal Flowers w Nowym Sączu. Kilka rozmiarów, płatność Przelewy24.",
+  alternates: { canonical: "/sklep" },
 };
 
 export default function SklepPage() {

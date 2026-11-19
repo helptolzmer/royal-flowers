@@ -15,6 +15,8 @@ export default function Home() {
 
   return (
     <main>
+      {/* Main heading for search engines and screen readers — visually hidden, the split screen stays as is */}
+      <h1 className="sr-only">Royal Flowers — kwiaciarnia i kwiatomaty 24h w Nowym Sączu</h1>
       {/* Split screen – pełna wysokość ekranu */}
       <div className="flex h-screen flex-col md:flex-row overflow-hidden">
 
@@ -46,9 +48,9 @@ export default function Home() {
             <p className="font-jost text-xs tracking-[0.4em] uppercase text-gold mb-6 opacity-80">
               Royal Flowers
             </p>
-            <h1 className="font-cormorant text-5xl md:text-7xl font-light text-cream leading-none mb-4 whitespace-nowrap">
+            <h2 className="font-cormorant text-5xl md:text-7xl font-light text-cream leading-none mb-4 whitespace-nowrap">
               Kwiaciarnia
-            </h1>
+            </h2>
             <div
               className="w-12 h-px bg-gold mx-auto mb-6 transition-all duration-500"
               style={{ width: hoveredLeft ? "80px" : "48px" }}
@@ -96,9 +98,9 @@ export default function Home() {
             <p className="font-jost text-xs tracking-[0.4em] uppercase text-gold mb-6 opacity-80">
               24 / 7
             </p>
-            <h1 className="font-cormorant text-5xl md:text-7xl font-light text-cream leading-none mb-4 whitespace-nowrap">
+            <h2 className="font-cormorant text-5xl md:text-7xl font-light text-cream leading-none mb-4 whitespace-nowrap">
               Kwiatomaty
-            </h1>
+            </h2>
             <div
               className="h-px bg-gold mx-auto mb-6 transition-all duration-500"
               style={{ width: hoveredRight ? "80px" : "48px" }}

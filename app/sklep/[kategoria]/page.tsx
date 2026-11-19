@@ -40,7 +40,13 @@ export function generateStaticParams() {
 
 export function generateMetadata({ params }: { params: { kategoria: string } }) {
   const category = CATEGORIES.find((c) => c.slug === params.kategoria);
-  return { title: category ? `${category.name} – Royal Flowers` : "Sklep – Royal Flowers" };
+  if (!category) return { title: "Sklep" };
+  return {
+    title: `${category.name} — kwiaciarnia Nowy Sącz`,
+    description: `${category.description} Zamów online w Royal Flowers, Nowy Sącz.`.slice(0, 300),
+    alternates: { canonical: `/sklep/${category.slug}` },
+    openGraph: { title: category.name, url: `/sklep/${category.slug}`, images: [{ url: category.image }] },
+  };
 }
 
 export default function KategoriaPage({

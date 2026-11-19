@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import CartDrawer from "@/components/CartDrawer";
 import { CartProvider } from "@/lib/CartContext";
 import ReviewPopup from "@/components/ReviewPopup";
+import { businessJsonLd, site } from "@/lib/site";
 
 const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
@@ -21,9 +22,24 @@ const jost = Jost({
 });
 
 export const metadata: Metadata = {
-  title: "Royal Flowers – Kwiaciarnia & Kwiatomaty",
+  metadataBase: new URL(site.url),
+  title: {
+    default: "Kwiaciarnia Nowy Sącz – Royal Flowers | bukiety i kwiatomaty 24h",
+    template: "%s | Royal Flowers Nowy Sącz",
+  },
   description:
-    "Eleganckie kompozycje kwiatowe i sieć kwiatomatów dostępnych całą dobę. Zamów online lub odbierz w automacie.",
+    "Kwiaciarnia Royal Flowers w Nowym Sączu: bukiety, flowerboxy, kwiaty na ślub i 6 kwiatomatów czynnych całą dobę. Zamów online lub odbierz w kwiatomacie.",
+  alternates: { canonical: "/" },
+  applicationName: site.name,
+  openGraph: {
+    type: "website",
+    locale: "pl_PL",
+    siteName: site.name,
+    url: "/",
+    images: [{ url: site.ogImage, alt: "Kwiatomat Royal Flowers w Nowym Sączu" }],
+  },
+  twitter: { card: "summary_large_image" },
+  formatDetection: { telephone: true, address: true, email: true },
 };
 
 export default function RootLayout({
@@ -34,6 +50,10 @@ export default function RootLayout({
   return (
     <html lang="pl" className={`${cormorant.variable} ${jost.variable}`}>
       <body className="bg-dark text-cream min-h-screen">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd()) }}
+        />
         <CartProvider>
           <Navbar />
           {children}
