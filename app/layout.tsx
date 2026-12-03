@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Jost } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import CartDrawer from "@/components/CartDrawer";
@@ -60,6 +61,15 @@ export default function RootLayout({
           <CartDrawer />
           <ReviewPopup />
         </CartProvider>
+        {/* Metricool web analytics (brand: kwiaciarnia_royal_flowers) */}
+        <Script
+          id="metricool-tracker"
+          src="https://tracker.metricool.com/resources/be.js"
+          strategy="afterInteractive"
+        />
+        <Script id="metricool-init" strategy="afterInteractive">
+          {`(function t(n){if(window.beTracker){window.beTracker.t({hash:"eb40aaf06280683447a9099a9fbebfc2"});}else if(n<50){setTimeout(function(){t(n+1)},200);}})(0);`}
+        </Script>
       </body>
     </html>
   );
