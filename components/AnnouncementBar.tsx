@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useSwieta } from "@/lib/sezon";
 
 const MESSAGES = [
   "Darmowy odbiór w kwiaciarni · Świeże kwiaty codziennie",
@@ -8,10 +9,18 @@ const MESSAGES = [
   "Każdy bukiet wiązany ręcznie przez naszą florystkę",
 ];
 
+const MESSAGES_SWIETA = [
+  "Święta w Royal Flowers · stroiki, wieńce i świąteczne bukiety",
+  "Kwiatomaty czynne 24/7 — także w święta",
+  "Stroik na zamówienie? Zadzwoń: 694 285 505",
+];
+
 // Wąski pasek komunikatów pod główną nawigacją (część Navbara).
 export default function AnnouncementBar() {
   const [index, setIndex] = useState(0);
   const [visible, setVisible] = useState(true);
+  const swieta = useSwieta();
+  const messages = swieta ? MESSAGES_SWIETA : MESSAGES;
 
   // Co 4 s: fade-out (300ms) → zmiana komunikatu → fade-in.
   useEffect(() => {
@@ -19,7 +28,7 @@ export default function AnnouncementBar() {
     const interval = setInterval(() => {
       setVisible(false);
       swap = setTimeout(() => {
-        setIndex((i) => (i + 1) % MESSAGES.length);
+        setIndex((i) => (i + 1) % 3);
         setVisible(true);
       }, 300);
     }, 4000);
@@ -36,7 +45,7 @@ export default function AnnouncementBar() {
           visible ? "opacity-100" : "opacity-0"
         }`}
       >
-        {MESSAGES[index]}
+        {messages[index % messages.length]}
       </p>
     </div>
   );

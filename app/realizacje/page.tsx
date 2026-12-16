@@ -12,9 +12,6 @@ import Footer from "@/components/Footer";
 
 const zdjeciaKwiaciarni = [
   { src: "/images/kwiaciarnia/DSCF1155.jpg",  alt: "Właścicielka Royal Flowers – portret",         kategoria: "Zespół" },
-  { src: "/images/kwiaciarnia/DSCF1163.jpg",  alt: "Właścicielka z bukietem",                       kategoria: "Zespół" },
-  { src: "/images/kwiaciarnia/DSCF1210.jpg",  alt: "Właścicielka z córką",                          kategoria: "Zespół" },
-  { src: "/images/kwiaciarnia/DSCF1217.jpg",  alt: "Sesja florystyczna",                            kategoria: "Kompozycje" },
   { src: "/images/kwiaciarnia/DSCF1231.jpg",  alt: "Dekoracja kwiatowa",                            kategoria: "Dekoracje" },
   { src: "/images/kwiaciarnia/DSCF1256.jpg",  alt: "Box Royal Flowers",                             kategoria: "Opakowania" },
   { src: "/images/kwiaciarnia/DSCF1275.jpg",  alt: "Box z zewnątrz",                                kategoria: "Opakowania" },

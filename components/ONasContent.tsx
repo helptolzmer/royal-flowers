@@ -26,15 +26,15 @@ const historia = [
 ];
 
 const naszaPraca = [
-  { src: "/images/kwiaciarnia/kulisami-wianek.jpg",  alt: "Florystka w wianku z kwiatów – rzemiosło Royal Flowers" },
+  { src: "/images/kwiaciarnia/DSCF1336.jpg",         alt: "Małgorzata układa kompozycję w wazonie" },
   { src: "/images/kwiaciarnia/DSCF1375.jpg",         alt: "Florystka Royal Flowers – pasja i uśmiech przy pracy" },
   { src: "/images/kwiaciarnia/DSCF1366.jpg",         alt: "Florystka skupiona na tworzeniu kompozycji" },
-  { src: "/images/kwiaciarnia/DSCF1163.jpg",         alt: "Zespół Royal Flowers z pudełkiem kwiatowym" },
+  { src: "/images/kwiaciarnia/DSCF1861.jpg",         alt: "Kolorowa kompozycja w pomarańczowym wazonie" },
 ];
 
 const zespol = [
   { src: "/images/kwiaciarnia/DSCF1155.jpg", alt: "Właścicielka Royal Flowers", imie: "Małgorzata", rola: "Główna Florystka & Założycielka" },
-  { src: "/images/kwiaciarnia/DSCF1210.jpg", alt: "Zuza – Florystka Royal Flowers", imie: "Zuza", rola: "Florystka, Royal Flowers Nowy Sącz" },
+  { src: "/images/kwiaciarnia/DSCF1834.jpg", alt: "Bukiet z pracowni Royal Flowers", imie: "Nasza pracownia", rola: "Każdy bukiet wiązany ręcznie, ul. Długosza 23" },
 ];
 
 const CTA_TEKST = "Masz pytania? Porozmawiajmy.";

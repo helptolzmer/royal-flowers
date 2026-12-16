@@ -190,7 +190,28 @@ body {
   animation: petal-sway ease-in-out infinite alternate;
 }
 
+/* Christmas: snowflakes (reuse .petal-track) and swaying baubles */
+.snow {
+  position: absolute;
+  bottom: 0;
+  border-radius: 9999px;
+  background: #fffaf0;
+  box-shadow: 0 0 6px rgba(255, 250, 240, 0.6);
+  animation: petal-sway ease-in-out infinite alternate;
+}
+@keyframes bombka-swing {
+  0% { transform: rotate(-5deg); }
+  100% { transform: rotate(5deg); }
+}
+.bombka {
+  transform-origin: 50% 0;
+  animation: bombka-swing ease-in-out infinite alternate;
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .bombka {
+    animation: none;
+  }
   .animated-gradient,
   .group:hover .icon-pulse,
   .group:focus-visible .icon-pulse,

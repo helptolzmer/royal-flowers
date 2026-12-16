@@ -19,7 +19,7 @@ const galeria = [
   { src: "/images/kwiaciarnia/kulisami-tulipany.jpg", alt: "Niebieskie tulipany", kategoria: "Detale" },
   { src: "/images/kwiaciarnia/DSCF1231.jpg", alt: "Florystka Royal Flowers z kompozycją w czarnym boxie", kategoria: "Zespół" },
   { src: "/images/kwiaciarnia/DSCF1887.jpg", alt: "Kompozycja z niebieskimi różami i orchideami w pomarańczowym wazonie", kategoria: "Kompozycje" },
-  { src: "/images/kwiaciarnia/kulisami-wianek.jpg", alt: "Wianek z drobnych kwiatów we włosach", kategoria: "Dekoracje" },
+  { src: "/images/kwiaciarnia/DSCF1885.jpg", alt: "Kompozycja z niebieskimi tulipanami i czerwonymi gerberami na różowym tle", kategoria: "Kompozycje" },
   { src: "/images/kwiaciarnia/kulisami-maki.jpg", alt: "Kolorowe maki i letnie kwiaty", kategoria: "Kompozycje" },
   { src: "/images/kwiaciarnia/DSCF1285.jpg", alt: "Kompozycja z orchideami w czarnym boxie Royal Flowers", kategoria: "Opakowania" },
   { src: "/images/kwiaciarnia/kulisami-roze-protea.jpg", alt: "Róże i protea w kwiaciarni", kategoria: "Kwiaciarnia" },
