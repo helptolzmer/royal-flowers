@@ -7,6 +7,7 @@ import CartDrawer from "@/components/CartDrawer";
 import { CartProvider } from "@/lib/CartContext";
 import ReviewPopup from "@/components/ReviewPopup";
 import Snieg from "@/components/Snieg";
+import { Choinka, Mikolaj } from "@/components/Swiateczne";
 import { businessJsonLd, site } from "@/lib/site";
 
 const cormorant = Cormorant_Garamond({
@@ -62,6 +63,8 @@ export default function RootLayout({
           <CartDrawer />
           <ReviewPopup />
           <Snieg />
+          <Choinka />
+          <Mikolaj />
         </CartProvider>
         {/* Metricool web analytics (brand: kwiaciarnia_royal_flowers) */}
         <Script

@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useCart } from "@/lib/CartContext";
 import AnnouncementBar from "@/components/AnnouncementBar";
+import { Lampki } from "@/components/Swiateczne";
 
 type SubLink = { href: string; label: string; caption: string; icon: LucideIcon };
 type NavLink = { href: string; label: string; children?: SubLink[] };
@@ -288,6 +289,8 @@ export default function Navbar() {
           </Link>
         </div>
       )}
+      {/* Świąteczne lampki pod paskiem (tylko 1.12–6.01) */}
+      <Lampki />
     </nav>
   );
 }

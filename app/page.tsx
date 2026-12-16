@@ -6,7 +6,6 @@ import { useState } from "react";
 import { useReveal } from "@/lib/animations";
 import Footer from "@/components/Footer";
 import { SocialIkona, socialKafelki } from "@/components/SocialIkony";
-import Bombki from "@/components/Bombki";
 import SwietaSekcja from "@/components/SwietaSekcja";
 
 export default function Home() {
@@ -21,7 +20,6 @@ export default function Home() {
       <h1 className="sr-only">Royal Flowers — kwiaciarnia i kwiatomaty 24h w Nowym Sączu</h1>
       {/* Split screen – pełna wysokość ekranu */}
       <div className="relative flex h-screen flex-col md:flex-row overflow-hidden">
-        <Bombki />
 
         {/* Left – Kwiaciarnia */}
         <Link

@@ -1,5 +1,20 @@
 [
   {
+    "id": "7",
+    "tytul": "Stroiki i wieńce na Święta",
+    "opis": "Stroiki świąteczne, wieńce adwentowe ze świecami, wieńce z bombek i świąteczne flowerboxy — każdy robiony ręcznie w naszej pracowni. Zamów telefonicznie: 694 285 505 albo wpadnij do kwiaciarni.",
+    "data": "GRUDZIEŃ 2026",
+    "zdjecie": "/images/swieta/stroik-swiece.jpg"
+  },
+  {
+    "id": "6",
+    "tytul": "Kwiatomaty czynne także w Święta",
+    "opis": "Zapomniałeś o kwiatach na Wigilię albo do gości w Boże Narodzenie? Nasze 6 kwiatomatów w Nowym Sączu i Starym Sączu działa 24/7 — także w święta. Sprawdź, gdzie jest najbliższy.",
+    "data": "GRUDZIEŃ 2026",
+    "zdjecie": "/images/swieta/flowerbox-swiateczny.jpg",
+    "link": "/kwiatomaty"
+  },
+  {
     "id": "5",
     "tytul": "Mistrz Florystyki — Małgorzata",
     "opis": "Z ogromną dumą informujemy, że nasza szefowa Małgorzata uzyskała prestiżowy tytuł Mistrza Florystyki! To potwierdzenie wieloletniego doświadczenia, pasji i perfekcji w tworzeniu kompozycji kwiatowych. Gratulujemy!",

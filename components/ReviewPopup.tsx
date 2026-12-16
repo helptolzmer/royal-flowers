@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { X } from "lucide-react";
+import { useSwieta } from "@/lib/sezon";
+import { MikolajSvg, zagrajDzwoneczki } from "@/components/Swiateczne";
 
 const STORAGE_KEY = "rf_popup_shown";       // localStorage: data ostatniego pokazania
 const SESSION_KEY = "rf_popup_closed";      // sessionStorage: zamknięty w tej sesji
@@ -43,6 +45,7 @@ export default function ReviewPopup() {
   const timery = useRef<number[]>([]);
   const poprzedniFocus = useRef<HTMLElement | null>(null);
   const wykluczona = WYKLUCZONE.some((p) => pathname?.startsWith(p));
+  const swieta = useSwieta();
 
   // Pokaż po 5 sekundach (raz na 7 dni, nie po zamknięciu w tej sesji)
   useEffect(() => {
@@ -119,6 +122,11 @@ export default function ReviewPopup() {
     return () => window.clearTimeout(id);
   }, [stan]);
 
+  // W święta: dzwoneczki przy pokazaniu okienka
+  useEffect(() => {
+    if (stan === "otwarty" && swieta) zagrajDzwoneczki();
+  }, [stan, swieta]);
+
   // ESC zamyka; focus na głównym przycisku po otwarciu
   useEffect(() => {
     if (stan !== "otwarty") return;
@@ -146,14 +154,16 @@ export default function ReviewPopup() {
         aria-labelledby="rf-popup-title"
         aria-describedby="rf-popup-desc"
         onClick={(e) => e.stopPropagation()}
-        className={`relative w-full max-w-[480px] overflow-hidden rounded-2xl border border-[rgba(212,168,67,0.2)] bg-[#1a1a1a] shadow-2xl ${
-          zamykanie ? "popup-modal-out" : "popup-modal-in"
-        }`}
+        className={`relative w-full max-w-[480px] ${zamykanie ? "popup-modal-out" : "popup-modal-in"}`}
       >
+        {swieta && (
+          <MikolajSvg className="popup-mikolaj pointer-events-none absolute -left-8 -top-16 z-20 w-28 drop-shadow-[0_8px_20px_rgba(0,0,0,0.5)] sm:-left-14 sm:w-36" />
+        )}
+        <div className="relative overflow-hidden rounded-2xl border border-[rgba(212,168,67,0.2)] bg-[#1a1a1a] shadow-2xl">
         {/* Zdjęcie */}
         <div className="relative h-[180px]">
           <img
-            src="/images/kwiaciarnia/DSCF1834.jpg"
+            src={swieta ? "/images/swieta/stroik-swiece.jpg" : "/images/kwiaciarnia/DSCF1834.jpg"}
             alt=""
             className="w-full h-full object-cover"
           />
@@ -177,9 +187,9 @@ export default function ReviewPopup() {
         >
           {ekran === "prosba" ? (
             <>
-              <span className="popup-emoji-pulse text-[40px] leading-none" aria-hidden="true">🌹</span>
+              <span className="popup-emoji-pulse text-[40px] leading-none" aria-hidden="true">{swieta ? "🎄" : "🌹"}</span>
               <h2 id="rf-popup-title" className="font-jost text-2xl font-bold text-white mt-3 mb-2">
-                Odbierz 5% rabatu!
+                {swieta ? "Świąteczny prezent: 5% rabatu!" : "Odbierz 5% rabatu!"}
               </h2>
               <p id="rf-popup-desc" className="font-jost text-sm text-[#999] leading-relaxed px-5 mb-6">
                 Zostaw opinię o naszej kwiaciarni w Google, a otrzymasz kod rabatowy 5% na kolejne zamówienie
@@ -246,6 +256,7 @@ export default function ReviewPopup() {
               </button>
             </>
           )}
+        </div>
         </div>
       </div>
     </div>

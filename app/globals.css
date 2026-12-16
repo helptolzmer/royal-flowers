@@ -190,26 +190,53 @@ body {
   animation: petal-sway ease-in-out infinite alternate;
 }
 
-/* Christmas: snowflakes (reuse .petal-track) and swaying baubles */
-.snow {
+/* Christmas: snowflakes (reuse .petal-track), lights, Santa, tree */
+.snow-sway {
   position: absolute;
   bottom: 0;
-  border-radius: 9999px;
-  background: #fffaf0;
-  box-shadow: 0 0 6px rgba(255, 250, 240, 0.6);
   animation: petal-sway ease-in-out infinite alternate;
 }
-@keyframes bombka-swing {
-  0% { transform: rotate(-5deg); }
-  100% { transform: rotate(5deg); }
+.snow-spin {
+  animation: snow-spin linear infinite;
+  filter: drop-shadow(0 0 3px rgba(255, 250, 240, 0.7));
 }
-.bombka {
-  transform-origin: 50% 0;
-  animation: bombka-swing ease-in-out infinite alternate;
+@keyframes snow-spin {
+  to { transform: rotate(360deg); }
+}
+.lampka {
+  animation: lampka-mig ease-in-out infinite alternate;
+}
+@keyframes lampka-mig {
+  0% { opacity: 0.35; box-shadow: 0 0 2px var(--glow); }
+  100% { opacity: 1; box-shadow: 0 0 10px 2px var(--glow), 0 0 22px 4px var(--glow); }
+}
+.mikolaj-reka {
+  transform-origin: 122px 124px;
+  animation: mikolaj-macha 0.9s ease-in-out infinite alternate;
+}
+@keyframes mikolaj-macha {
+  0% { transform: rotate(-8deg); }
+  100% { transform: rotate(14deg); }
+}
+.mikolaj-zerka:hover { transform: translateY(4%) !important; }
+.choinka-swiatlo {
+  animation: choinka-mig 1.8s ease-in-out infinite alternate;
+}
+@keyframes choinka-mig {
+  0% { opacity: 0.25; }
+  100% { opacity: 1; }
+}
+.choinka-gwiazda {
+  transform-origin: 60px 18px;
+  animation: gwiazda 2.4s ease-in-out infinite alternate;
+}
+@keyframes gwiazda {
+  0% { transform: scale(0.9); filter: drop-shadow(0 0 2px #ffd36b); }
+  100% { transform: scale(1.08); filter: drop-shadow(0 0 9px #ffd36b); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .bombka {
+  .snow-spin, .lampka, .mikolaj-reka, .choinka-swiatlo, .choinka-gwiazda {
     animation: none;
   }
   .animated-gradient,
@@ -622,4 +649,17 @@ body {
 .popup-emoji-bounce { display: inline-block; animation: popup-emoji-bounce 1.6s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) {
   .popup-emoji-bounce { animation: none; }
+}
+
+/* Christmas: Santa peeking over the review popup's corner */
+.popup-mikolaj {
+  transform-origin: 70% 90%;
+  animation: popup-mikolaj 700ms cubic-bezier(0.34, 1.56, 0.64, 1) 250ms both;
+}
+@keyframes popup-mikolaj {
+  0% { opacity: 0; transform: translate(30px, 40px) rotate(18deg) scale(0.6); }
+  100% { opacity: 1; transform: translate(0, 0) rotate(-12deg) scale(1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .popup-mikolaj { animation: none; transform: rotate(-12deg); }
 }
