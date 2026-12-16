@@ -86,12 +86,12 @@ export default function Home() {
           onMouseLeave={() => setHoveredRight(false)}
         >
           <picture>
-            <source media="(min-width: 768px)" srcSet="/images/kwiatomat-malgorzata-szeroki.jpg" />
+            <source media="(min-width: 768px) and (min-aspect-ratio: 2/1)" srcSet="/images/kwiatomat-malgorzata-szeroki.jpg" />
             <img
               src="/images/kwiatomat-malgorzata.jpg"
               alt=""
               aria-hidden
-              className="absolute top-0 -left-[12%] w-[124%] max-w-none h-[125%] md:left-0 md:w-full md:top-[118px] md:h-[calc(100%-118px)] object-cover object-top md:object-[center_35%] transition-transform duration-700 group-hover:scale-105"
+              className="absolute top-0 -left-[12%] w-[124%] max-w-none h-[125%] md:left-0 md:w-full md:h-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
             />
           </picture>
           <div
