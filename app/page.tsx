@@ -86,10 +86,10 @@ export default function Home() {
           onMouseLeave={() => setHoveredRight(false)}
         >
           <img
-            src="/images/kwiatomat-sklep.jpg"
+            src="/images/kwiatomat-malgorzata.jpg"
             alt=""
             aria-hidden
-            className="absolute inset-x-0 bottom-0 top-0 md:top-[118px] w-full h-full md:h-[calc(100%-118px)] object-cover object-top transition-transform duration-700 group-hover:scale-105"
+            className="absolute top-0 -left-[12%] w-[124%] max-w-none h-[125%] md:left-0 md:w-full md:top-[118px] md:h-[calc(100%-118px)] object-cover object-top transition-transform duration-700 group-hover:scale-105"
           />
           <div
             className="absolute inset-0 transition-opacity duration-500"

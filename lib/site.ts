@@ -25,7 +25,7 @@ export const site = {
     "https://www.instagram.com/kwiaciarnia_royal_flowers/",
     "https://www.instagram.com/kwiatomaty_royalflowers/",
   ],
-  ogImage: "/images/kwiatomat-sklep-szeroki.jpg",
+  ogImage: "/images/kwiatomat-malgorzata-szeroki.jpg",
 } as const;
 
 /** Flower vending machines (open 24/7) — mirrors app/kwiatomaty. */
