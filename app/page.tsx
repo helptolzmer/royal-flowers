@@ -85,12 +85,15 @@ export default function Home() {
           onMouseEnter={() => setHoveredRight(true)}
           onMouseLeave={() => setHoveredRight(false)}
         >
-          <img
-            src="/images/kwiatomat-malgorzata.jpg"
-            alt=""
-            aria-hidden
-            className="absolute top-0 -left-[12%] w-[124%] max-w-none h-[125%] md:left-0 md:w-full md:top-[118px] md:h-[calc(100%-118px)] object-cover object-top transition-transform duration-700 group-hover:scale-105"
-          />
+          <picture>
+            <source media="(min-width: 768px)" srcSet="/images/kwiatomat-malgorzata-szeroki.jpg" />
+            <img
+              src="/images/kwiatomat-malgorzata.jpg"
+              alt=""
+              aria-hidden
+              className="absolute top-0 -left-[12%] w-[124%] max-w-none h-[125%] md:left-0 md:w-full md:top-[118px] md:h-[calc(100%-118px)] object-cover object-top md:object-[center_35%] transition-transform duration-700 group-hover:scale-105"
+            />
+          </picture>
           <div
             className="absolute inset-0 transition-opacity duration-500"
             style={{ background: "rgba(0,0,0,0.55)", opacity: hoveredRight ? 0.45 : 0.55 }}
