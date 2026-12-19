@@ -75,6 +75,18 @@ export default function RootLayout({
         <Script id="metricool-init" strategy="afterInteractive">
           {`(function t(n){if(window.beTracker){window.beTracker.t({hash:"eb40aaf06280683447a9099a9fbebfc2"});}else if(n<50){setTimeout(function(){t(n+1)},200);}})(0);`}
         </Script>
+        {/* Google Analytics 4 (tag Google gtag.js) */}
+        <Script
+          id="google-gtag"
+          src="https://www.googletagmanager.com/gtag/js?id=G-8X2M7BS930"
+          strategy="afterInteractive"
+        />
+        <Script id="google-gtag-init" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-8X2M7BS930');`}
+        </Script>
       </body>
     </html>
   );
